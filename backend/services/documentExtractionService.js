@@ -1,6 +1,7 @@
 const fs = require('fs');
 const crypto = require('crypto');
 const { PDFDocument } = require('pdf-lib');
+const { resolveDocumentPath } = require('../config/paths');
 
 let pdfParse;
 try {
@@ -234,7 +235,8 @@ async function extractFromPDF(filePath) {
   }
 
   try {
-    if (!fs.existsSync(filePath)) {
+    const resolvedPath = resolveDocumentPath(filePath);
+    if (!resolvedPath || !fs.existsSync(resolvedPath)) {
       return {
         success: false,
         text: '',
@@ -247,7 +249,7 @@ async function extractFromPDF(filePath) {
       };
     }
 
-    const dataBuffer = fs.readFileSync(filePath);
+    const dataBuffer = fs.readFileSync(resolvedPath);
     const sha256 = crypto.createHash('sha256').update(dataBuffer).digest('hex');
     const fileSize = dataBuffer.length;
 

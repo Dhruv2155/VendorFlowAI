@@ -1,8 +1,8 @@
 const multer = require('multer');
-const path = require('path');
 const fs = require('fs');
+const { UPLOADS_DIR } = require('../config/paths');
 
-const uploadDir = path.join(__dirname, '..', 'uploads');
+const uploadDir = UPLOADS_DIR;
 
 // Ensure uploads directory exists
 if (!fs.existsSync(uploadDir)) {
