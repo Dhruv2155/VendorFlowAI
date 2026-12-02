@@ -1,0 +1,37 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Environment variables & secrets
+.env
+.env.local
+.env.*.local
+**/.env
+!**/.env.example
+
+# Build & Vite outputs
+dist/
+build/
+**/dist/
+.vite/
+
+# Runtime vendor uploads (keep .gitkeep and synthetic demo PDFs)
+backend/uploads/*
+!backend/uploads/.gitkeep
+!backend/uploads/demo-*.pdf
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
